@@ -1,165 +1,71 @@
-# EComMobile - E-Commerce Website with Inventory Management
+# DrawGym - Timed Reference-Drawing Practice
 
-A comprehensive e-commerce platform with full inventory creation and maintenance capabilities.
+A gesture-drawing practice app in the spirit of ArtWorkout: pick a set of reference
+images, choose how long each one stays on screen, and DrawGym runs the clock while
+you draw. Everything runs client-side in the browser - your imported reference
+photos never leave your device.
 
 ## Features
 
-### Customer Features
-- Product browsing and search
-- Shopping cart management
-- Order placement and tracking
-- User authentication and profiles
-- Payment processing
-- Order history
-
-### Inventory Management
-- Product creation and management
-- Stock level tracking
-- Inventory alerts (low stock)
-- SKU management
-- Batch operations
-- Inventory reports
-
-### Admin Dashboard
-- Sales analytics
-- Customer management
-- Order management
-- Inventory dashboard
-- Category management
+- **Timed practice sessions** - pick a duration per image (15s to 10m) and how many
+  images to draw, then let the timer run the session for you.
+- **Your own image sets** - import photos from your device and organize them into
+  named collections, stored locally via IndexedDB.
+- **Built-in starter pack** - a procedurally generated "Basic Forms" still-life set
+  so you can start practicing immediately, no imports required.
+- **Session controls** - pause/resume, skip forward/back, and keyboard shortcuts
+  (space to pause, arrow keys to navigate, Esc to end the session).
+- **Study aids** - grayscale and mirror toggles, shuffle and loop options.
+- **History & streaks** - every session is logged locally so you can track total
+  time practiced, images drawn, and your daily streak.
 
 ## Project Structure
 
 ```
 EComMobile/
-├── frontend/              # React/React Native mobile app
-├── backend/               # Node.js/Express API server
-├── database/              # Database schemas and migrations
-├── docs/                  # Documentation
-└── docker-compose.yml     # Docker configuration
+├── frontend/              # DrawGym React app (this is what you run)
+│   └── src/
+│       ├── components/    # Navbar, ImageStage, TimerRing
+│       ├── hooks/         # useTimer
+│       ├── lib/           # IndexedDB/localStorage persistence, demo pack, formatting
+│       └── pages/         # Home, Setup, Session, Summary, Library, History
+├── backend/                # Legacy Node/Express stub (not required to run DrawGym)
+├── docs/                   # Legacy docs from an earlier project scope
+└── docker-compose.yml
 ```
 
 ## Tech Stack
 
-### Frontend
-- React Native / React.js
-- Redux for state management
-- Axios for API calls
-
-### Backend
-- Node.js with Express
-- MongoDB for data storage
-- JWT for authentication
-- Multer for file uploads
-
-### DevOps
-- Docker & Docker Compose
-- GitHub Actions for CI/CD
+- React 18 + React Router
+- Tailwind CSS
+- IndexedDB (image storage) and localStorage (history/settings) - no backend
+  or account system required
 
 ## Getting Started
 
-### Prerequisites
-- Node.js (v16+)
-- npm or yarn
-- Docker (optional)
-- MongoDB (local or Atlas)
-
-### Installation
-
-1. Clone the repository
-   ```bash
-   git clone https://github.com/bilalyaqub-bit/EComMobile.git
-   cd EComMobile
-   ```
-
-2. Install dependencies
-   ```bash
-   # Backend
-   cd backend
-   npm install
-
-   # Frontend
-   cd ../frontend
-   npm install
-   ```
-
-3. Configure environment variables
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Start the application
-   ```bash
-   docker-compose up -d
-   ```
-
-## API Endpoints
-
-### Products
-- `GET /api/products` - List all products
-- `GET /api/products/:id` - Get product details
-- `POST /api/products` - Create product (Admin)
-- `PUT /api/products/:id` - Update product (Admin)
-- `DELETE /api/products/:id` - Delete product (Admin)
-
-### Inventory
-- `GET /api/inventory` - Get inventory levels
-- `POST /api/inventory/update` - Update stock
-- `GET /api/inventory/alerts` - Low stock alerts
-- `POST /api/inventory/bulk-update` - Batch update inventory
-
-### Orders
-- `POST /api/orders` - Create order
-- `GET /api/orders` - Get user orders
-- `GET /api/orders/:id` - Get order details
-- `PUT /api/orders/:id/status` - Update order status
-
-### Auth
-- `POST /api/auth/register` - Register user
-- `POST /api/auth/login` - Login user
-- `POST /api/auth/logout` - Logout user
-
-## Environment Variables
-
-See `.env.example` for all required variables.
-
-## Development
-
-### Running in Development Mode
-
 ```bash
-# Terminal 1: Backend
-cd backend
-npm run dev
-
-# Terminal 2: Frontend
 cd frontend
+npm install
 npm start
 ```
 
-### Running Tests
+Then open http://localhost:3000, hit **Start a session**, and try the built-in
+starter pack. To practice with your own reference photos, go to **Library** and
+import a folder of images.
+
+### Production build
 
 ```bash
-# Backend tests
-cd backend
-npm test
-
-# Frontend tests
 cd frontend
-npm test
+npm run build
 ```
 
-## Deployment
+## Notes
 
-See [DEPLOYMENT.md](docs/DEPLOYMENT.md) for production deployment instructions.
-
-## Contributing
-
-Please read [CONTRIBUTING.md](docs/CONTRIBUTING.md) before submitting pull requests.
+The `backend/` and `docker-compose.yml` in this repo are leftovers from an earlier
+e-commerce project scaffold and are unrelated to DrawGym - the app is fully
+self-contained in `frontend/` and needs no server.
 
 ## License
 
 MIT License - See LICENSE file for details
-
-## Support
-
-For issues and questions, please open an issue on GitHub.
